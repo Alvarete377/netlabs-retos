@@ -1,0 +1,17 @@
+id: s9-05-la-copia-en-python
+title: La copia en Python
+level: 109
+type: troubleshoot
+difficulty: hard
+objectives:
+  - "`copia-py` copia cada carpeta de /etc/copia-py.conf, con todo su contenido, a `/var/backups/copia-py/AAAA-MM-DD/<nombre de la carpeta>`, se llamen como se llamen (espacios, tildes, comillas, `$`…)"
+  - "/etc/copia-py.conf lo genera el programa de inventario y viene en latin-1: no lo cambies, el programa tiene que leerlo así"
+  - "Si una carpeta no se puede copiar, sigue con las demás, lo dice por la salida de error nombrándola, apunta `copia con errores` (no `copia OK`) en /var/log/copia-py.log y termina con 1"
+  - "Si todo va bien: `copia OK` en el log y código 0"
+  - "El check lo prueba con carpetas y configuraciones nuevas cada vez"
+hints:
+  - "El script dice «copia OK»… ¿lo comprueba? Busca dónde se tragan los errores y quítalo para ver qué pasa de verdad. `file /etc/copia-py.conf` dice en qué codificación está."
+  - "`open(..., encoding=\"latin-1\")` lee latin-1. Y una orden con `shell=True` y un f-string pasa por la shell: los espacios parten los nombres y las comillas y `$` se interpretan. Pasa una lista de argumentos (`[\"cp\", \"-a\", \"--\", origen, destino]`) o usa `shutil.copytree`."
+  - "`subprocess.run` no falla si la orden falla: mira `returncode` o usa `check=True` y captura `subprocess.CalledProcessError`, una carpeta cada vez para poder seguir con las demás. `sys.exit(1)` al final si hubo alguna."
+flag_seed: s9-05-la-copia-en-python
+ram_mb: 150

@@ -1,0 +1,16 @@
+id: s8-03-solo-lee-la-primera
+title: Sólo lee la primera
+level: 108
+type: troubleshoot
+difficulty: medium
+objectives:
+  - "`revisar-servidores` revisa **todos** los servidores de /etc/revisar/servidores.txt, en orden, también el de la última línea aunque no acabe en salto de línea"
+  - "Se salta los comentarios y las líneas en blanco"
+  - "La última línea dice cuántos hay caídos (`caídos: N`) y el código de salida es 1 si hay alguno y 0 si no"
+  - "El check prueba con listas nuevas cada vez: no vale ajustarlo a la de ejemplo"
+hints:
+  - "Ejecútalo con `bash -x /usr/local/bin/revisar-servidores`: ¿cuántas vueltas da el bucle? Lee la cabecera de `/usr/local/bin/sondear`."
+  - "Todo lo que se ejecuta dentro de un `while read` hereda su entrada estándar: si una orden la lee (como `ssh` o `sondear`), se come el resto de líneas. `orden < /dev/null`."
+  - "`read` devuelve error en una última línea sin salto aunque haya leído algo: `while read -r x || [ -n \"$x\" ]`. Y lo que va detrás de una tubería (`cmd | while ...`) corre en una subshell: sus variables desaparecen al acabar. Lee el fichero con `done < fichero`."
+flag_seed: s8-03-solo-lee-la-primera
+ram_mb: 150

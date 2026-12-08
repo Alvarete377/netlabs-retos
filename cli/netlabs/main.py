@@ -41,6 +41,8 @@ MODULES = {
     105: "Sistemas · Servicios y procesos",
     106: "Sistemas · Scripting y automatización",
     107: "Sistemas · Discos y arranque",
+    108: "Sistemas · Bash a fondo",
+    109: "Sistemas · Python para sistemas",
 }
 
 

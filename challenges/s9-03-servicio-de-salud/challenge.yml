@@ -1,0 +1,16 @@
+id: s9-03-servicio-de-salud
+title: Servicio de salud
+level: 109
+type: build
+difficulty: medium
+objectives:
+  - "Un servicio en Python escucha en el puerto 8080 de todas las interfaces: `GET /salud` responde JSON (`Content-Type: application/json`) con `estado`, `disco_libre_pct` (entero) y `servicios` (`{\"nginx\": ..., \"cron\": ...}` con lo que dice `systemctl is-active`)"
+  - "Si nginx y cron están `active` y queda al menos un 10 % de disco libre: `estado` `ok` y código 200. Si no: `estado` `mal` y código 503"
+  - "Cualquier otra ruta da 404"
+  - "Es la unidad systemd `salud.service`: arranca con el servidor, vuelve sola si el proceso muere y **no** corre como root"
+hints:
+  - "`http.server` (biblioteca estándar) basta: una clase que hereda de `BaseHTTPRequestHandler` con un método `do_GET`, y `ThreadingHTTPServer((\"0.0.0.0\", 8080), TuClase).serve_forever()`."
+  - "Responder: `self.send_response(codigo)`, `self.send_header(...)`, `self.end_headers()` y `self.wfile.write(bytes)`. `json.dumps(...).encode()` da los bytes. El estado de un servicio: `subprocess.run([\"systemctl\", \"is-active\", \"nginx\"], capture_output=True, text=True).stdout.strip()`."
+  - "La unidad: `User=` con un usuario de sistema (`useradd --system salud`), `ExecStart=/usr/bin/python3 -u ...` (`-u` para que los `print` lleguen al journal sin esperar), `Restart=on-failure` y `systemctl enable --now`."
+flag_seed: s9-03-servicio-de-salud
+ram_mb: 150

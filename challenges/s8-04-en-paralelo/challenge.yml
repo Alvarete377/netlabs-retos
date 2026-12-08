@@ -1,0 +1,16 @@
+id: s8-04-en-paralelo
+title: En paralelo
+level: 108
+type: build
+difficulty: medium
+objectives:
+  - "Escribe `/usr/local/bin/lanzar-tareas [-j N] FICHERO`: ejecuta `tarea ID` para cada ID del fichero (uno por línea), con **como mucho N a la vez** (4 por defecto)"
+  - "Cuando acaban todas, saca una línea `ID ok` o `ID fallo` por tarea, **en el orden del fichero**, y nada más (lo que escribe `tarea` no sale)"
+  - "Termina con 1 si alguna tarea falló y con 0 si fueron todas bien"
+  - "Con 10 tareas de 2 s cada una y 4 a la vez tiene que tardar menos de 9 s (en serie serían 20)"
+hints:
+  - "Mira `tarea` y el ejemplo `/srv/tareas/ejemplo.txt`. Una orden con `&` al final se lanza en segundo plano; `wait` espera a todas y `wait -n`, a la primera que acabe."
+  - "Para no pasar de N: antes de lanzar otra, `while [ \"$(jobs -rp | wc -l)\" -ge \"$N\" ]; do wait -n; done`. (`xargs -P N` también limita, pero entonces el orden de salida es el de llegada.)"
+  - "Cada tarea en segundo plano no puede tocar variables del script principal (es otro proceso): que escriba su resultado en un fichero propio dentro de una carpeta de `mktemp -d`, y al final recórrelos en el orden del fichero."
+flag_seed: s8-04-en-paralelo
+ram_mb: 150

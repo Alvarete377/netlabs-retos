@@ -1,0 +1,16 @@
+id: s8-01-fotos-con-fecha
+title: Fotos con fecha
+level: 108
+type: build
+difficulty: easy
+objectives:
+  - "Escribe `/usr/local/bin/ordenar-fotos CARPETA`: cada `IMG_AAAAMMDD_HHMMSS.ext` de la carpeta pasa a `AAAA/MM/AAAA-MM-DD_HH-MM-SS.jpg` dentro de la misma carpeta (crea las subcarpetas)"
+  - "Vale cualquier extensión `jpg` o `jpeg` en mayúsculas o minúsculas; el resultado siempre acaba en `.jpg`"
+  - "Lo que no siga el patrón (otros ficheros, `IMG_` sin fecha válida, vídeos) se queda donde está"
+  - "Si la carpeta no existe, avisa por la salida de error y termina con un código distinto de 0"
+hints:
+  - "Mira `/srv/fotos`: es el ejemplo. Todo se puede hacer con expansión de parámetros, sin `sed` ni `cut`: `${f%.*}` quita la extensión, `${f##*.}` se queda con ella, `${f#IMG_}` quita el prefijo."
+  - "Subcadenas: `${s:0:4}` son los 4 primeros caracteres; `${s:4:2}`, dos a partir del quinto. Y `${ext,,}` pasa a minúsculas."
+  - "Para saber si un nombre tiene la fecha bien formada: `[[ $s =~ ^[0-9]{8}_[0-9]{6}$ ]]`. Con `shopt -s nullglob`, un `for f in IMG_*` sin ficheros no da vueltas."
+flag_seed: s8-01-fotos-con-fecha
+ram_mb: 150

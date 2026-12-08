@@ -1,0 +1,17 @@
+id: s8-02-basura-en-tmp
+title: Basura en /tmp
+level: 108
+type: troubleshoot
+difficulty: easy
+objectives:
+  - "`exportar-pedidos` vuelve a funcionar: exporta los pedidos del ERP ordenados por fecha a /srv/export/pedidos.csv"
+  - "Si el ERP falla, termina con error y no deja nada detrás: ni temporales en /tmp ni el cerrojo puesto (la siguiente ejecución funciona)"
+  - "Si alguien lo para (`kill` o Ctrl+C) a mitad, tampoco deja nada detrás"
+  - "Sigue negándose a arrancar si ya hay otra exportación en marcha"
+  - "/tmp queda sin los restos de las ejecuciones anteriores"
+hints:
+  - "Ejecútalo: dice que ya hay otra exportación en marcha. ¿La hay? `ps aux | grep exportar`. Mira también `ls /tmp`."
+  - "Con `set -e`, cuando una orden falla el script termina ahí mismo: las líneas de limpieza del final no se ejecutan nunca. `trap 'orden' EXIT` ejecuta la orden al salir, sea como sea."
+  - "`trap ... EXIT` cubre los errores, el `exit` y, en bash, también Ctrl+C y `kill`. Añadir `trap 'exit 130' INT` y `trap 'exit 143' TERM` deja claro el código de salida. Y `mktemp` da un temporal con nombre único. Ojo: el cerrojo sólo lo borra quien lo puso."
+flag_seed: s8-02-basura-en-tmp
+ram_mb: 150

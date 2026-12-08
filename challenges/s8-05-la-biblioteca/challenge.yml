@@ -1,0 +1,17 @@
+id: s8-05-la-biblioteca
+title: La biblioteca
+level: 108
+type: troubleshoot
+difficulty: hard
+objectives:
+  - "`informe-cuotas` saca una línea por usuario de /etc/cuotas.conf, en ese orden: `usuario usado cuota porcentaje%` (KB, porcentaje entero), con ` AVISO` al final si pasa del 90 %"
+  - "Un usuario sin carpeta en /srv/home sale como `usuario sin-carpeta`, y el informe sigue con los demás"
+  - "Por la salida estándar sólo sale el informe; los mensajes de progreso, por la salida de error"
+  - "Termina con 1 si hay algún AVISO o sin-carpeta y con 0 si no"
+  - "El check lo prueba con usuarios y cuotas nuevos cada vez"
+hints:
+  - "Ejecútalo y mira el error. Luego `bash -x /usr/local/bin/informe-cuotas 2>&1 | less`: verás también lo que pasa dentro de las funciones de la biblioteca."
+  - "`$(funcion)` captura **todo** lo que la función escribe por la salida estándar, logs incluidos. Y una variable que una función usa sin `local` es la misma que la del que la llama."
+  - "`return` sólo devuelve un estado de 0 a 255 (300 se queda en 44): los datos se devuelven con `echo`. Y `set -e` no actúa dentro de una función llamada en un `if`, `&&`, `||` ni dentro de `$( )`: allí los errores hay que comprobarlos a mano (`|| return 1`)."
+flag_seed: s8-05-la-biblioteca
+ram_mb: 150

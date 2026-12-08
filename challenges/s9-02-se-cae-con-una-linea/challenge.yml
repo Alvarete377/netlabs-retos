@@ -1,0 +1,16 @@
+id: s9-02-se-cae-con-una-linea
+title: Se cae con una línea
+level: 109
+type: troubleshoot
+difficulty: easy
+objectives:
+  - "`sumar-ventas FICHERO` saca el total por tienda (ordenadas por nombre) y el `TOTAL`, también cuando hay tiendas con coma en el nombre (van entre comillas, como en cualquier CSV)"
+  - "Una línea mala (faltan campos, sobran, o el importe no es un número) no tira el programa: se salta, se avisa por la salida de error con su número de línea, y el resto se suma. Las líneas vacías se ignoran sin más"
+  - "Código de salida: 0 si no hubo líneas malas, 1 si se saltó alguna, 2 si el fichero no se puede abrir (con un mensaje, sin traza)"
+  - "El check lo prueba con ficheros nuevos cada vez"
+hints:
+  - "Ejecútalo con `/srv/ventas/hoy.csv` y lee la traza de abajo arriba: la última línea dice el tipo de error, la de encima dónde."
+  - "Un CSV no se parte con `split(',')`: `\"Madrid, Centro\"` lleva una coma dentro de las comillas. El módulo `csv` (`csv.reader`) lo hace bien y te da el número de línea en `lector.line_num`."
+  - "Captura sólo lo que esperas (`except ValueError:`), nunca un `except:` a secas. `print(..., file=sys.stderr)` escribe en la salida de error y `sys.exit(n)` fija el código de salida."
+flag_seed: s9-02-se-cae-con-una-linea
+ram_mb: 150

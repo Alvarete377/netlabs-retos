@@ -201,3 +201,19 @@ Con una cuenta en la web, `lab login <token>` hace que `lab check` te dé tu fla
 | RAID degradado | `s7-03-raid-degradado` | Troubleshooting | Media |
 | No arranca | `s7-04-no-arranca` | Troubleshooting | Difícil |
 | Datos cifrados | `s7-05-datos-cifrados` | Montar | Media |
+### Sistemas · Bash a fondo
+| Reto | id | Tipo | Dificultad |
+|---|---|---|---|
+| Fotos con fecha | `s8-01-fotos-con-fecha` | Montar | Fácil |
+| Basura en /tmp | `s8-02-basura-en-tmp` | Troubleshooting | Fácil |
+| Sólo lee la primera | `s8-03-solo-lee-la-primera` | Troubleshooting | Media |
+| En paralelo | `s8-04-en-paralelo` | Montar | Media |
+| La biblioteca | `s8-05-la-biblioteca` | Troubleshooting | Difícil |
+### Sistemas · Python para sistemas
+| Reto | id | Tipo | Dificultad |
+|---|---|---|---|
+| La ficha del servidor | `s9-01-ficha-del-servidor` | Montar | Fácil |
+| Se cae con una línea | `s9-02-se-cae-con-una-linea` | Troubleshooting | Fácil |
+| Servicio de salud | `s9-03-servicio-de-salud` | Montar | Media |
+| El analizador de logs | `s9-04-analizador-de-logs` | Montar | Media |
+| La copia en Python | `s9-05-la-copia-en-python` | Troubleshooting | Difícil |

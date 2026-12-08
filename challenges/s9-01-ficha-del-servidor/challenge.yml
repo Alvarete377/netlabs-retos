@@ -1,0 +1,16 @@
+id: s9-01-ficha-del-servidor
+title: La ficha del servidor
+level: 109
+type: build
+difficulty: easy
+objectives:
+  - "Escribe en Python `/usr/local/bin/ficha`: saca por la salida estándar un objeto JSON con los datos del servidor"
+  - "Claves: `hostname`, `kernel` (lo que da `uname -r`), `python` (versión, p. ej. `3.11.2`), `memoria_mb` (MemTotal de /proc/meminfo en MB, entero), `disco_libre_pct` (porcentaje libre de `/`, entero, como `shutil.disk_usage`: free × 100 / total) y `procesos` (número de procesos en marcha)"
+  - "Los números son números en el JSON, no textos"
+  - "Se ejecuta directamente (`ficha`, sin escribir `python3` delante)"
+hints:
+  - "Empieza el fichero con `#!/usr/bin/env python3` y `chmod +x`. En Debian 12 no existe la orden `python`, sólo `python3`."
+  - "Casi todo está en la biblioteca estándar: `socket.gethostname()`, `platform.release()`, `platform.python_version()`, `shutil.disk_usage('/')`. Y `json.dumps(diccionario)` lo convierte en JSON."
+  - "Memoria: lee `/proc/meminfo` línea a línea y quédate con la de `MemTotal:` (viene en kB). Procesos: cada uno es una carpeta con número en `/proc` (`Path('/proc').iterdir()` y `nombre.isdigit()`)."
+flag_seed: s9-01-ficha-del-servidor
+ram_mb: 150
