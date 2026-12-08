@@ -217,3 +217,5 @@ Con una cuenta en la web, `lab login <token>` hace que `lab check` te dé tu fla
 | Servicio de salud | `s9-03-servicio-de-salud` | Montar | Media |
 | El analizador de logs | `s9-04-analizador-de-logs` | Montar | Media |
 | La copia en Python | `s9-05-la-copia-en-python` | Troubleshooting | Difícil |
+| El entorno virtual | `s9-06-el-entorno-virtual` | Troubleshooting | Media |
+| El informe nocturno | `s9-07-el-informe-nocturno` | Troubleshooting | Difícil |

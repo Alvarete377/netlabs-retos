@@ -10,9 +10,9 @@ echo "== netlabs/client:0.2"
 $DOCKER build -q -t netlabs/client:0.2 -t netlabs/client:0.1 "$HERE/client"
 
 # Servidor Debian con systemd para los retos de Sistemas (y Monitorización).
-# 0.2 añade las MIBs estándar de SNMP; 0.1 queda como alias de la misma imagen.
-echo "== netlabs/debian:0.2"
-$DOCKER build -q -t netlabs/debian:0.2 -t netlabs/debian:0.1 "$HERE/debian"
+# 0.2 añade las MIBs estándar de SNMP; 0.3, python3-venv y pip. 0.2 y 0.1 quedan como alias de la misma imagen.
+echo "== netlabs/debian:0.3"
+$DOCKER build -q -t netlabs/debian:0.3 -t netlabs/debian:0.2 -t netlabs/debian:0.1 "$HERE/debian"
 
 # Samba AD (directorio activo) sobre la Debian anterior.
 echo "== netlabs/samba:0.1"

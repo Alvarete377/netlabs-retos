@@ -8,6 +8,7 @@ objectives:
   - "Vale cualquier extensión `jpg` o `jpeg` en mayúsculas o minúsculas; el resultado siempre acaba en `.jpg`"
   - "Lo que no siga el patrón (otros ficheros, `IMG_` sin fecha válida, vídeos) se queda donde está"
   - "Si la carpeta no existe, avisa por la salida de error y termina con un código distinto de 0"
+  - "Sólo con bash: para recortar y transformar los nombres no vale lanzar `sed`, `cut`, `awk`, `tr`, `basename`, `dirname` ni `expr`"
 hints:
   - "Mira `/srv/fotos`: es el ejemplo. Todo se puede hacer con expansión de parámetros, sin `sed` ni `cut`: `${f%.*}` quita la extensión, `${f##*.}` se queda con ella, `${f#IMG_}` quita el prefijo."
   - "Subcadenas: `${s:0:4}` son los 4 primeros caracteres; `${s:4:2}`, dos a partir del quinto. Y `${ext,,}` pasa a minúsculas."

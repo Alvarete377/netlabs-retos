@@ -20,5 +20,8 @@ RUN sed -i 's/^Components: main$/Components: main non-free/' /etc/apt/sources.li
     && apt-get update && apt-get install -y --no-install-recommends snmp-mibs-downloader \
     && sed -i 's/^mibs :/# mibs :/' /etc/snmp/snmp.conf \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+# 0.3: python3-venv (ensurepip) y python3-pip, como en un Debian de verdad: pip global da el error de
+# PEP 668 (externally-managed-environment) y los entornos virtuales funcionan (reto s9-06).
+RUN apt-get update && apt-get install -y --no-install-recommends python3-venv python3-pip     && apt-get clean && rm -rf /var/lib/apt/lists/*
 STOPSIGNAL SIGRTMIN+3
 CMD ["/sbin/init"]

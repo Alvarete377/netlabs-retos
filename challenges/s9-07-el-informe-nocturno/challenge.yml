@@ -1,0 +1,17 @@
+id: s9-07-el-informe-nocturno
+title: El informe nocturno
+level: 109
+type: troubleshoot
+difficulty: hard
+objectives:
+  - "`informe-nocturno` (bash) pasa cada log de /var/log/flota por `analiza-flota` (Python), 3 a la vez, y deja en /var/lib/informe un `<servidor>.json` por cada log analizado con sus cuentas correctas, se llame como se llame el log (espacios incluidos)"
+  - "Un log que no se puede analizar no deja JSON: sale en `fallidos` de /var/lib/informe/resumen.json (los buenos, en `ok`) e `informe-nocturno` termina con 1; si todo va bien, con 0"
+  - "`analiza-flota LOG` por su cuenta: con un log ilegible avisa por la salida de error y termina con 1; con uno bueno, termina con 0"
+  - "Sigue siendo en paralelo: 7 logs en menos de 5 s (cada análisis tarda ~1 s)"
+  - "El check lo prueba con logs nuevos cada vez"
+hints:
+  - "Prueba `analiza-flota` a mano con un log bueno y con el roto, y mira `echo $?` y qué deja en /tmp. Luego lanza `bash -x /usr/local/bin/informe-nocturno` y fíjate en qué nombres le llegan y cuántos procesos escriben en el mismo sitio a la vez."
+  - "Python: captura sólo los errores que esperas (`OSError`, `UnicodeDecodeError`), avísalo en `sys.stderr` y `sys.exit(1)`. Y que no escriba en un fichero fijo: tres procesos a la vez se pisan. Lo más limpio es que saque el JSON por la salida estándar y que bash lo redirija a un fichero distinto para cada log."
+  - "Bash: `$(ls ...)` parte los nombres con espacios (usa el glob directamente y comillas). Una función devuelve el estado de su **última** orden. Y `wait` sin argumentos devuelve 0 siempre: `wait \"$pid\"` devuelve el código de ese proceso."
+flag_seed: s9-07-el-informe-nocturno
+ram_mb: 150

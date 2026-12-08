@@ -1,0 +1,16 @@
+id: s9-06-el-entorno-virtual
+title: El entorno virtual
+level: 109
+type: troubleshoot
+difficulty: medium
+objectives:
+  - "`inventario.service` está en marcha y vuelca el inventario actual en /var/lib/inventario/estado.json cada 5 s (el check cambia /etc/inventario/equipos.txt y espera a verlo)"
+  - "La librería del ERP (`netlabs-erp-cliente`) está instalada en un entorno virtual en `/opt/inventario/venv`, con la versión que pide `/opt/inventario/requirements.txt`, desde los paquetes de `/srv/paquetes`"
+  - "El Python del sistema sigue como estaba: ni `--break-system-packages`, ni la librería en el Python global, ni `PYTHONPATH` en la unidad"
+  - "`inventario.py` no se toca y el servicio sigue corriendo como el usuario `inventario`"
+hints:
+  - "`systemctl status inventario` y `journalctl -u inventario -n 20`: ¿qué módulo no encuentra? Luego prueba lo que dice `LEEME.txt` y lee bien el error de pip: te dice qué hacer."
+  - "`python3 -m venv /opt/inventario/venv` crea el entorno, con su propio `pip`. Sin salida a PyPI: `/opt/inventario/venv/bin/pip install --no-index --find-links /srv/paquetes -r /opt/inventario/requirements.txt`. Fíjate en qué versión pide `requirements.txt` y en cuáles hay en `/srv/paquetes`."
+  - "No hace falta `activate`: el `python3` de `/opt/inventario/venv/bin/` ya usa las librerías del entorno. Cambia `ExecStart=` en la unidad, `systemctl daemon-reload` y reinicia."
+flag_seed: s9-06-el-entorno-virtual
+ram_mb: 150
